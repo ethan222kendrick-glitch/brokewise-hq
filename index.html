@@ -103,7 +103,27 @@ button.secondary{background:#263650;color:var(--text);border:1px solid var(--lin
    <div class="office-legend"><span>💻 Focus time</span><span>☕ Coffee break</span><span>🏀 Recreation</span><span>💬 Team collaboration</span></div>
   </div>
  </section>
- <section id="content" class="page"><div class="grid twocol"><div class="card"><div class="sectionhead"><h2>Content Studio</h2><span class="pill">PRODUCTION</span></div><p class="muted">Research → strategy → script → storyboard → animation → edit → quality review.</p><div class="task"><b>“The Last Game”</b><p class="muted">Filipino everyday-life comedy · 9:16 short-form</p><div class="bar"><span style="width:70%"></span></div><small class="muted">Animation and sound design brief · 70%</small></div><div class="task"><b>Research queue</b><p class="muted">Audience interests, trend validation, competitor review, and duplicate-story checks.</p></div></div><div class="card"><h2>Production standards</h2><p class="muted">Character consistency · expressive movement · cinematic lighting · depth and shadows · sound design · readable two-line captions.</p><p class="muted">Managers must challenge weak concepts and send evidence-backed recommendations for CEO approval.</p></div></div></section>
+ <section id="content" class="page">
+  <div class="card">
+    <div class="sectionhead"><h2>Assign a real AI task</h2><span class="pill warn" id="aiStatus">AI connection not configured</span></div>
+    <p class="muted">Send a brief to the AI team. The selected specialist will generate a draft using the connected Cloudflare AI model.</p>
+    <label for="taskRole" class="muted">Assign to</label>
+    <select id="taskRole" style="width:100%;padding:12px;margin:7px 0 12px;background:#182238;color:#edf2ff;border:1px solid #26344e;border-radius:10px">
+      <option value="Research Lead">Research Lead</option><option value="Strategist">Content Strategist</option><option value="Scriptwriter" selected>Scriptwriter</option><option value="Creative Director">Creative Director</option><option value="Quality Controller">Quality Controller</option>
+    </select>
+    <label for="taskBrief" class="muted">Task brief</label>
+    <textarea id="taskBrief" rows="4" placeholder="Example: Write a funny Filipino short-form story about a person who keeps saying 'last game na'..." style="width:100%;padding:12px;margin:7px 0 12px;background:#182238;color:#edf2ff;border:1px solid #26344e;border-radius:10px;font:inherit"></textarea>
+    <button id="runTask">Assign task to AI employee</button>
+    <p id="taskStatus" class="muted" aria-live="polite"></p>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="sectionhead"><h2>Employee output</h2><button class="secondary" id="copyOutput">Copy output</button></div>
+    <pre id="taskOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#edf2ff;font:13px/1.6 inherit;margin:0">No task completed yet. Assign a task above.</pre>
+  </div>
+  <div class="grid twocol" style="margin-top:15px">
+    <div class="card"><h2>Production standards</h2><p class="muted">Character consistency · expressive movement · cinematic lighting · depth and shadows · sound design · readable two-line captions.</p><p class="muted">Managers must challenge weak concepts and send evidence-backed recommendations for CEO approval.</p></div>
+    <div class="card"><h2>Execution notes</h2><p class="muted">AI-generated text is a draft. Research claims need source checking. Video rendering, ElevenLabs voice-over and social publishing are separate integrations and are not included in this first connection.</p></div>
+  </div>
+</section>
  <section id="commerce" class="page"><div class="grid twocol"><div class="card"><div class="sectionhead"><h2>Creative Commerce</h2><span class="pill">PRODUCT DIVISION</span></div><div id="commerceTeam"></div></div><div class="card"><h2>Product pipeline</h2><div class="task"><b>Digital planner bundle</b><p class="muted">Demand research → editable design → mockups → listing → launch approval.</p><span class="pill warn">In development</span></div><div class="task"><b>Canva social media kit</b><p class="muted">Market research and competitor analysis.</p><span class="pill">Research</span></div><p class="muted">Target market: global. Product mix: Canva templates and other digital products.</p></div></div></section>
  <section id="reports" class="page"><div class="card"><div class="reporthero"><div><h2>Reports Center</h2><div class="muted">Executive reporting schedule and department updates.</div></div><button onclick="generateReport()">＋ Generate demo report</button></div><div class="notice">Reports should show verified data, sources, assumptions, blockers, decisions and next actions. No fabricated metrics.</div><div id="allReports" style="margin-top:15px"></div></div></section>
  <section id="analytics" class="page">
@@ -171,4 +191,37 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.
 if(!navigator.onLine){document.getElementById('connectionNotice').textContent='You are offline. Cached HQ screens may still open; cloud AI and live data need an internet connection.';}
 window.addEventListener('online',()=>{document.getElementById('connectionNotice').textContent='Back online. This is still the front-end prototype: AI employees and live integrations are not connected yet.';});
 window.addEventListener('offline',()=>{document.getElementById('connectionNotice').textContent='You are offline. Cached HQ screens may still open; cloud AI and live data need an internet connection.';});
+
+// AI task runner: calls the Pages Function; never exposes provider credentials in the browser.
+let latestOutput='';
+const taskButton=document.getElementById('runTask');
+taskButton?.addEventListener('click',async()=>{
+  const brief=document.getElementById('taskBrief').value.trim();
+  const role=document.getElementById('taskRole').value;
+  const status=document.getElementById('taskStatus');
+  const output=document.getElementById('taskOutput');
+  if(!brief){status.textContent='Enter a task brief first.';return;}
+  taskButton.disabled=true;taskButton.textContent='Employee is working…';status.textContent='Sending task to the AI backend…';
+  try{
+    const res=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,brief})});
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.error||'AI request failed');
+    latestOutput=data.output||'No output returned.';
+    output.textContent=latestOutput;
+    status.textContent='Task completed by '+role+'. Draft saved on this screen.';
+    document.getElementById('aiStatus').textContent='AI connected';
+    document.getElementById('aiStatus').className='pill';
+    const history=JSON.parse(localStorage.getItem('bwt_ai_tasks')||'[]');
+    history.unshift({role,brief,output:latestOutput,at:new Date().toISOString()});
+    localStorage.setItem('bwt_ai_tasks',JSON.stringify(history.slice(0,30)));
+  }catch(err){
+    status.textContent='Could not run task: '+err.message+'. Check the Cloudflare AI binding and Pages Function deployment.';
+  }finally{taskButton.disabled=false;taskButton.textContent='Assign task to AI employee';}
+});
+document.getElementById('copyOutput')?.addEventListener('click',async()=>{
+  if(!latestOutput){document.getElementById('taskStatus').textContent='There is no output to copy yet.';return;}
+  try{await navigator.clipboard.writeText(latestOutput);document.getElementById('taskStatus').textContent='Output copied.';}
+  catch(e){document.getElementById('taskStatus').textContent='Select and copy the output manually.';}
+});
+
 </script></body></html>
