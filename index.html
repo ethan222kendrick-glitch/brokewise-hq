@@ -203,9 +203,15 @@ taskButton?.addEventListener('click',async()=>{
   if(!brief){status.textContent='Enter a task brief first.';return;}
   taskButton.disabled=true;taskButton.textContent='Employee is working…';status.textContent='Sending task to the AI backend…';
   try{
-    const res=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,brief})});
-    const data=await res.json();
-    if(!res.ok) throw new Error(data.error||'AI request failed');
+    const res=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({role,brief})});
+    const raw=await res.text();
+    let data={};
+    try { data=raw ? JSON.parse(raw) : {}; }
+    catch(parseError) {
+      const preview=raw ? raw.slice(0,240) : '(empty response)';
+      throw new Error('Server returned non-JSON data (HTTP '+res.status+'): '+preview);
+    }
+    if(!res.ok) throw new Error(data.error||('HTTP '+res.status+' from AI endpoint'));
     latestOutput=data.output||'No output returned.';
     output.textContent=latestOutput;
     status.textContent='Task completed by '+role+'. Draft saved on this screen.';
@@ -224,4 +230,4 @@ document.getElementById('copyOutput')?.addEventListener('click',async()=>{
   catch(e){document.getElementById('taskStatus').textContent='Select and copy the output manually.';}
 });
 
-</script></body></html> 
+</script></body></html>
