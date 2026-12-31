@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrokeWise Tales HQ</title>
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="BrokeWise Tales HQ mobile CEO control center.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#182238;--line:#26344e;--text:#edf2ff;--muted:#9aa9c2;--cyan:#63d8d0;--purple:#a78bfa;--green:#70d6a5;--amber:#f5c66a;--red:#fb8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#24345a 0,transparent 32%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,Arial}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:var(--cyan);color:#07121c;font-weight:750}
+button.secondary{background:#263650;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.shell{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:22px 15px;background:#0d1425}.brand{font-size:16px;font-weight:850;letter-spacing:.2px;padding:5px 10px 24px}.brand span{color:var(--cyan)}.navlabel{font-size:10px;letter-spacing:1.5px;color:#70819d;margin:19px 10px 8px}.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;color:#aab8ce;padding:11px 12px;margin:3px 0;font-weight:600}.nav button.active,.nav button:hover{background:#1b2942;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.sidefoot{position:sticky;top:calc(100vh - 80px);margin-top:30px;padding:13px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px}.main{padding:26px 30px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.7px;font-weight:800}.top h1{font-size:26px;margin:5px 0}.sub{color:var(--muted)}.topright{display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#304064;font-weight:800}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:linear-gradient(145deg,#172239,#121b2d);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.statlabel{color:var(--muted);font-size:12px}.statval{font-size:28px;font-weight:800;margin:9px 0 4px}.trend{font-size:11px;color:var(--green)}.twocol{grid-template-columns:1.35fr 1fr}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.sectionhead h2{font-size:15px;margin:0}.pill{font-size:10px;border-radius:30px;padding:5px 8px;background:#203b3b;color:var(--green);font-weight:800}.pill.warn{background:#40351f;color:var(--amber)}.pill.red{background:#43272d;color:var(--red)}.employee{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #25314a}.employee:last-child{border:0}.face{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#263754;font-size:17px}.empinfo{flex:1;min-width:0}.empname{font-weight:750}.role{font-size:11px;color:var(--muted);margin-top:3px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px}.dot.busy{background:var(--amber)}.task{padding:12px 0;border-bottom:1px solid #25314a}.task:last-child{border:0}.tasktop{display:flex;justify-content:space-between;gap:10px}.task small{color:var(--muted)}.bar{height:5px;background:#26334c;border-radius:5px;margin-top:10px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:5px}.reportrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #25314a}.reportrow:last-child{border:0}.reporticon{width:34px;height:34px;border-radius:10px;background:#243450;display:grid;place-items:center}.reportrow div:nth-child(2){flex:1}.reportrow b{font-size:12px}.reportrow small{display:block;color:var(--muted);margin-top:3px;font-size:11px}.approval{padding:12px;background:#1a263d;border:1px solid #34425d;border-radius:12px;margin:10px 0}.approval p{margin:6px 0 11px;color:var(--muted);font-size:12px}.actions{display:flex;gap:7px}.actions button{font-size:11px;padding:7px 10px}.page{display:none}.page.show{display:block}.officegrid{grid-template-columns:repeat(3,1fr)}.desk{background:#18243a;border:1px solid var(--line);padding:15px;border-radius:14px}.desk .face{margin-bottom:10px}.muted{color:var(--muted)}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-weight:600}.reporthero{display:flex;justify-content:space-between;gap:12px;align-items:center}.reporthero h2{margin:0 0 5px}.notice{background:#182b36;border:1px solid #28515a;color:#b8f1e9;padding:12px;border-radius:12px;font-size:12px;margin-top:15px}.empty{color:var(--muted);font-size:12px;padding:18px 0}.mobilemenu{display:none}
+
+/* Gamified office world */
+.office-world{position:relative;overflow:hidden;border:1px solid #344867;border-radius:18px;padding:18px;background:
+ radial-gradient(ellipse at 50% 0%,rgba(100,216,208,.10),transparent 45%),
+ repeating-linear-gradient(0deg,rgba(116,145,183,.06) 0 1px,transparent 1px 58px),
+ repeating-linear-gradient(90deg,rgba(116,145,183,.06) 0 1px,transparent 1px 58px),
+ linear-gradient(145deg,#182a3c,#101a2b)}
+.world-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.world-top .muted{font-size:11px}
+.world-floor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.zone{position:relative;min-height:176px;border:1px solid #334963;border-radius:14px;padding:12px;background:linear-gradient(145deg,rgba(38,58,79,.88),rgba(22,35,54,.95));box-shadow:inset 0 -7px 0 rgba(0,0,0,.13)}
+.zone-label{font-size:10px;letter-spacing:1.1px;color:#9fb2c9;font-weight:800}
+.bot-scene{display:flex;align-items:flex-end;justify-content:center;gap:13px;height:105px;position:relative}
+.bot{width:51px;height:58px;position:relative;display:flex;align-items:center;justify-content:center;font-size:28px;filter:drop-shadow(0 5px 4px #08101b)}
+.bot:before{content:"";position:absolute;width:39px;height:33px;bottom:0;border-radius:12px 12px 7px 7px;background:linear-gradient(145deg,#6e8baa,#334c6a);border:2px solid #91a9c0}
+.bot .head{position:absolute;z-index:1;top:0;width:35px;height:31px;border-radius:12px;background:linear-gradient(145deg,#e4edf6,#9db4ca);border:2px solid #f2f7ff;color:#26364c;font-size:18px;display:grid;place-items:center}
+.bot.sit{transform:translateY(9px)}
+.deskunit{width:85px;height:52px;position:relative;margin-bottom:1px}
+.monitor{height:35px;width:57px;margin:auto;background:#07131f;border:4px solid #6d8199;border-radius:5px;box-shadow:0 0 12px rgba(99,216,208,.18);display:grid;place-items:center;color:#67e6db;font-size:12px}
+.monitor:after{content:"";position:absolute;width:13px;height:8px;background:#6d8199;top:34px}
+.deskline{height:8px;background:#9b7555;border-radius:4px;margin-top:8px;box-shadow:0 3px 0 #604832}
+.coffee{position:absolute;right:0;top:26px;font-size:19px;filter:drop-shadow(0 2px 2px #000)}
+.coffee:after{content:"〰";position:absolute;top:-12px;left:3px;color:#e5d4b8;font-size:15px}
+.scene-caption{text-align:center;font-size:11px;color:#c2d0e2;margin-top:8px}
+.activity-chip{display:inline-flex;gap:5px;align-items:center;font-size:9px;color:#9eeadd;background:#173b3b;border:1px solid #28605b;border-radius:30px;padding:4px 7px;margin-top:5px}
+.court{grid-column:span 1;background:linear-gradient(145deg,#284b48,#173b3a);border-color:#42756b}
+.court-floor{height:105px;position:relative;margin-top:3px;border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0 48%,rgba(240,255,245,.12) 48% 49%,transparent 49% 100%),linear-gradient(180deg,#9b7047,#765337);border:2px solid #d0a879;overflow:hidden}
+.court-floor:before{content:"";position:absolute;left:50%;top:0;height:100%;border-left:2px solid rgba(255,255,255,.35)}
+.hoop{position:absolute;right:8px;top:7px;font-size:24px}
+.player{position:absolute;bottom:9px;font-size:29px;filter:drop-shadow(0 3px 2px #34251a)}
+.player.one{left:22%}.player.two{left:54%}
+.ball{position:absolute;left:44%;top:29px;font-size:20px}
+.court-note{font-size:10px;color:#c3e8d8;margin-top:6px}
+.office-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.office-legend span{font-size:10px;color:#a9b9cc;background:#18263a;border:1px solid #2d405a;padding:5px 8px;border-radius:30px}
+@media(max-width:850px){.world-floor{grid-template-columns:repeat(2,minmax(0,1fr))}.court{grid-column:span 2}}
+@media(max-width:480px){.world-floor{grid-template-columns:1fr}.court{grid-column:span 1}.zone{min-height:158px}}
+
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 10px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.main{padding:20px 14px}.stats{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.officegrid{grid-template-columns:1fr 1fr}.top h1{font-size:21px}}
+@media(max-width:480px){button{min-height:42px}.nav button{min-height:40px}.top{align-items:flex-start}.topright .secondary{display:none}.stats{gap:9px}.card{padding:13px}.statval{font-size:24px}.officegrid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand">◈ BROKEWISE <span>TALES HQ</span></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="overview">▦ Overview</button>
+  <button data-page="office">♙ Virtual Office</button>
+  <button data-page="content">▶ Content Studio</button>
+  <button data-page="commerce">◇ Creative Commerce</button>
+  <button data-page="reports">▤ Reports Center</button>
+  <button data-page="analytics">◷ Live Analytics</button>
+  <button data-page="approvals">✓ CEO Approvals</button>
+ </nav>
+ <div class="navlabel">MANAGEMENT</div>
+ <nav class="nav">
+  <button data-page="team">◎ AI Employees</button>
+  <button data-page="settings">⚙ Integrations & Setup</button>
+ </nav>
+ <div class="sidefoot"> <b style="color:#edf2ff">CEO workspace</b><br><br>Prototype mode · Local demo data</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">YOUR AI-POWERED BUSINESS</div><h1 id="pageTitle">Good afternoon, CEO.</h1><div class="sub" id="pageSub">Here’s the latest from your agency.</div></div><div class="topright"><button id="installBtn" class="secondary" style="display:none">＋ Install app</button><button class="secondary" onclick="showPage('reports')">View reports ↗</button><div class="avatar">CEO</div></div></header>
+ <section id="overview" class="page show">
+  <div class="grid stats">
+   <div class="card"><div class="statlabel">Tasks completed today</div><div class="statval" id="completed">24</div><div class="trend">↑ Demo activity</div></div>
+   <div class="card"><div class="statlabel">Work in progress</div><div class="statval">7</div><div class="trend" style="color:var(--amber)">Across 2 divisions</div></div>
+   <div class="card"><div class="statlabel">Awaiting your approval</div><div class="statval" id="pendingCount">3</div><div class="trend" style="color:var(--amber)">Needs CEO review</div></div>
+   <div class="card"><div class="statlabel">Issues flagged</div><div class="statval">1</div><div class="trend" style="color:var(--red)">Requires attention</div></div>
+  </div>
+  <div class="grid twocol">
+   <div class="card"><div class="sectionhead"><h2>Team activity</h2><span class="pill">DEMO STATUS</span></div><div id="activityList"></div></div>
+   <div class="card"><div class="sectionhead"><h2>CEO inbox</h2><button class="ghost" onclick="showPage('approvals')">All approvals</button></div><div id="approvalPreview"></div></div>
+   <div class="card"><div class="sectionhead"><h2>Production pipeline</h2><span class="muted" style="font-size:11px">Current projects</span></div>
+    <div class="task"><div class="tasktop"><b>Short story: “The Last Game”</b><small>Animation · 70%</small></div><div class="bar"><span style="width:70%"></span></div></div>
+    <div class="task"><div class="tasktop"><b>Everyday Life Story Ideas</b><small>Research · 100%</small></div><div class="bar"><span style="width:100%"></span></div></div>
+    <div class="task"><div class="tasktop"><b>Digital Planner Bundle</b><small>Product design · 35%</small></div><div class="bar"><span style="width:35%"></span></div></div>
+   </div>
+   <div class="card"><div class="sectionhead"><h2>Latest reports</h2><button class="ghost" onclick="showPage('reports')">Open center</button></div><div id="reportPreview"></div></div>
+  </div>
+  <div class="notice">Prototype notice: this dashboard demonstrates the planned workflow. Employee activity, metrics and approvals shown here are sample data—not live AI work or real business results.</div>
+ </section>
+ <section id="office" class="page">
+  <div class="office-world">
+   <div class="world-top"><div><div class="eyebrow">BROKEWISE HQ · OFFICE SIMULATION</div><h2 style="margin:5px 0">The Agency Floor</h2><div class="muted">Your AI crew has a place to work, recharge and hang out.</div></div><span class="pill">8 EMPLOYEES</span></div>
+   <div class="world-floor" id="officeGrid"></div>
+   <div class="office-legend"><span>💻 Focus time</span><span>☕ Coffee break</span><span>🏀 Recreation</span><span>💬 Team collaboration</span></div>
+  </div>
+ </section>
+ <section id="content" class="page"><div class="grid twocol"><div class="card"><div class="sectionhead"><h2>Content Studio</h2><span class="pill">PRODUCTION</span></div><p class="muted">Research → strategy → script → storyboard → animation → edit → quality review.</p><div class="task"><b>“The Last Game”</b><p class="muted">Filipino everyday-life comedy · 9:16 short-form</p><div class="bar"><span style="width:70%"></span></div><small class="muted">Animation and sound design brief · 70%</small></div><div class="task"><b>Research queue</b><p class="muted">Audience interests, trend validation, competitor review, and duplicate-story checks.</p></div></div><div class="card"><h2>Production standards</h2><p class="muted">Character consistency · expressive movement · cinematic lighting · depth and shadows · sound design · readable two-line captions.</p><p class="muted">Managers must challenge weak concepts and send evidence-backed recommendations for CEO approval.</p></div></div></section>
+ <section id="commerce" class="page"><div class="grid twocol"><div class="card"><div class="sectionhead"><h2>Creative Commerce</h2><span class="pill">PRODUCT DIVISION</span></div><div id="commerceTeam"></div></div><div class="card"><h2>Product pipeline</h2><div class="task"><b>Digital planner bundle</b><p class="muted">Demand research → editable design → mockups → listing → launch approval.</p><span class="pill warn">In development</span></div><div class="task"><b>Canva social media kit</b><p class="muted">Market research and competitor analysis.</p><span class="pill">Research</span></div><p class="muted">Target market: global. Product mix: Canva templates and other digital products.</p></div></div></section>
+ <section id="reports" class="page"><div class="card"><div class="reporthero"><div><h2>Reports Center</h2><div class="muted">Executive reporting schedule and department updates.</div></div><button onclick="generateReport()">＋ Generate demo report</button></div><div class="notice">Reports should show verified data, sources, assumptions, blockers, decisions and next actions. No fabricated metrics.</div><div id="allReports" style="margin-top:15px"></div></div></section>
+ <section id="analytics" class="page">
+  <div class="grid stats">
+   <div class="card"><div class="statlabel">Total video views</div><div class="statval">—</div><div class="trend">Connect channels to load</div></div>
+   <div class="card"><div class="statlabel">Subscribers / followers</div><div class="statval">—</div><div class="trend">Combined audience</div></div>
+   <div class="card"><div class="statlabel">Sales today</div><div class="statval">—</div><div class="trend">Live store connection required</div></div>
+   <div class="card"><div class="statlabel">Net revenue</div><div class="statval">—</div><div class="trend">After refunds and fees</div></div>
+  </div>
+  <div class="grid twocol">
+   <div class="card"><div class="sectionhead"><h2>Channel performance</h2><span class="pill warn">AWAITING CONNECTION</span></div>
+    <table class="table"><tr><th>Channel</th><th>Views</th><th>Followers</th><th>Watch time</th></tr><tr><td>YouTube</td><td>—</td><td>—</td><td>—</td></tr><tr><td>TikTok</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Instagram</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Facebook</td><td>—</td><td>—</td><td>—</td></tr></table>
+    <p class="muted" style="font-size:11px">Metrics will show source and last refresh time. Platform metrics may update at different intervals.</p>
+   </div>
+   <div class="card"><div class="sectionhead"><h2>Sales monitor</h2><span class="pill warn">AWAITING CONNECTION</span></div>
+    <table class="table"><tr><td>Orders today</td><td style="text-align:right">—</td></tr><tr><td>Gross sales</td><td style="text-align:right">—</td></tr><tr><td>Refunds</td><td style="text-align:right">—</td></tr><tr><td>Discounts</td><td style="text-align:right">—</td></tr><tr><td>Payment / platform fees</td><td style="text-align:right">—</td></tr><tr><td><b>Net sales</b></td><td style="text-align:right"><b>—</b></td></tr></table>
+   </div>
+   <div class="card"><div class="sectionhead"><h2>Video-by-video performance</h2><span class="muted" style="font-size:11px">Top content</span></div><table class="table"><tr><th>Video</th><th>Views</th><th>Avg. watch</th><th>Engagement</th></tr><tr><td colspan="4" class="muted">Connect a channel to load video-level metrics.</td></tr></table></div>
+   <div class="card"><div class="sectionhead"><h2>Revenue breakdown</h2><span class="muted" style="font-size:11px">By product</span></div><table class="table"><tr><th>Product</th><th>Units</th><th>Revenue</th></tr><tr><td colspan="3" class="muted">Connect your store to load product sales.</td></tr></table></div>
+  </div>
+  <div class="notice">Live analytics require authorized connections to your social channels and store. This prototype deliberately shows dashes rather than inventing numbers. Refresh frequency depends on each platform's API and reporting limits.</div>
+ </section>
+ <section id="approvals" class="page"><div class="card"><div class="sectionhead"><h2>CEO approval inbox</h2><span class="pill warn" id="approvalLabel">3 PENDING</span></div><div id="allApprovals"></div></div></section>
+ <section id="team" class="page"><div class="card"><div class="sectionhead"><h2>AI employees & managers</h2><span class="muted">Roles and reporting lines</span></div><div id="teamList"></div></div></section>
+ <section id="settings" class="page"><div class="card"><h2>Integrations & setup</h2><p class="muted">Connect services to turn the prototype into a real operating agency. API credentials must be stored securely on a backend—not in this browser demo.</p><div id="integrations"></div><div class="notice">Claude / Anthropic API for agent reasoning · ElevenLabs for voice-over · Canva for editable design · Shopify for storefront and digital products · video-generation provider for rendered animation.</div></div></section>
+</main></div>
+<script>
+const employees=[
+['🧭','Agency Manager','Operations · coordinates both divisions','busy'],
+['🔎','Research Lead','Trends, audience and competitor research',''],
+['✍️','Scriptwriter','Story concepts, scripts and revisions','busy'],
+['🎬','Creative Director','Visual direction and storyboards',''],
+['🎞️','Animation Lead','Character animation and scene production','busy'],
+['✨','Post-production Editor','Sound, captions, pacing and final polish',''],
+['🛍️','Commerce Manager','Leads digital product division','busy'],
+['🎨','Lead Product Designer','Canva templates, planners and product assets','']
+];
+let approvals=[
+{title:'Approve story concept: The Last Game',desc:'Script and creative direction are ready for CEO review.',type:'Content Studio'},
+{title:'Approve digital planner direction',desc:'Product research and initial design brief are ready.',type:'Creative Commerce'},
+{title:'Approve voice and visual style guide',desc:'Proposed consistent voice-over and caption standards.',type:'Production Standards'}
+];
+let reports=[
+['Daily executive briefing','Today · Agency Manager','Summary of activity, blockers, approvals and next priorities.'],
+['Content research digest','Today · Research Lead','Audience signals, trend evidence and story opportunities.'],
+['Commerce opportunity report','Today · Commerce Manager','Digital product demand, competitor notes and pricing hypotheses.'],
+['Weekly performance review','Scheduled · Weekly','Views, retention, sales, conversion, cost and profit when connected data is available.']
+];
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('show',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));let titles={overview:['Good afternoon, CEO.','Here’s the latest from your agency.'],office:['Your virtual office','Meet the teams and see their assigned roles.'],content:['Content Studio','From research to polished short-form storytelling.'],commerce:['Creative Commerce','Build and sell digital products to a global market.'],reports:['Reports Center','Evidence-based updates from every department.'],analytics:['Live Business Analytics','Track every channel, video, audience and sale in one place.'],approvals:['CEO approvals','Review important decisions before the team proceeds.'],team:['AI employees','Your managers, specialists and reporting structure.'],settings:['Integrations & setup','Connect the services required for real operations.']};$('pageTitle').textContent=titles[id][0];$('pageSub').textContent=titles[id][1];}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderEmployees(){let rows=employees.map(e=>`<div class="employee"><div class="face">${e[0]}</div><div class="empinfo"><div class="empname">${e[1]}</div><div class="role">${e[2]}</div></div><span class="muted" style="font-size:10px"><i class="dot ${e[3]}"></i>${e[3]?'Working':'Available'}</span></div>`).join('');$('activityList').innerHTML=rows.slice(0,4);$('officeGrid').innerHTML=employees.map((e,i)=>{let scenes=[['💻','☕','Reviewing the latest research'],['💻','☕','Checking audience trends'],['💻','☕','Writing a new story'],['💻','☕','Planning the next scene'],['💻','☕','Building the animation'],['💻','☕','Polishing captions and sound'],['💻','☕','Reviewing product opportunities'],['💻','☕','Designing digital products']];let s=scenes[i];return `<div class="zone"><div class="zone-label">${i<6?'CONTENT STUDIO':'CREATIVE COMMERCE'}</div><div class="bot-scene"><div class="bot sit"><div class="head">◉‿◉</div></div><div class="deskunit"><div class="monitor">${s[0]}</div><div class="deskline"></div><span class="coffee">${s[1]}</span></div></div><div style="text-align:center"><b style="font-size:12px">${e[1]}</b><div class="scene-caption">${s[2]}</div><span class="activity-chip"><i class="dot ${e[3]}"></i>${e[3]?'Working':'Available'}</span></div></div>`}).join('')+`<div class="zone court"><div class="zone-label">RECREATION ZONE</div><div class="court-floor"><span class="hoop">🏀</span><span class="player one">🤖</span><span class="ball">🏀</span><span class="player two">🤖</span></div><div class="court-note">Break time · Bots shooting hoops between tasks</div></div>`;$('teamList').innerHTML=rows;$('commerceTeam').innerHTML=employees.slice(6).map(e=>`<div class="employee"><div class="face">${e[0]}</div><div class="empinfo"><b>${e[1]}</b><div class="role">${e[2]}</div></div></div>`).join('');}
+function reportRows(target,full=false){$(target).innerHTML=reports.map((r,i)=>`<div class="reportrow"><div class="reporticon">▤</div><div><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></div><button class="ghost" onclick="alert('Demo report: ${r[0]}\\n\\n${r[2]}\\n\\nA live version will populate this with connected, verified activity data.')">Open</button></div>`).join('')}
+function approvalRows(target){$(target).innerHTML=approvals.length?approvals.map((a,i)=>`<div class="approval"><span class="pill warn">${a.type}</span><b style="display:block;margin-top:8px">${a.title}</b><p>${a.desc}</p><div class="actions"><button onclick="decide(${i},true)">Approve</button><button class="secondary" onclick="decide(${i},false)">Request changes</button></div></div>`).join(''):'<div class="empty">You’re all caught up. No pending approvals.</div>'; $('pendingCount').textContent=approvals.length;$('approvalLabel').textContent=approvals.length+' PENDING';}
+function decide(i,yes){let a=approvals[i];if(!a)return;let action=yes?'Approved':'Changes requested';let log=JSON.parse(localStorage.getItem('bwt_decisions')||'[]');log.unshift({title:a.title,action,at:new Date().toISOString()});localStorage.setItem('bwt_decisions',JSON.stringify(log.slice(0,50)));alert(action+': '+a.title+'\\n\\nSaved on this phone. Demo only: this does not trigger a real employee task yet.');approvals.splice(i,1);approvalRows('allApprovals');approvalRows('approvalPreview');}
+function generateReport(){reports.unshift(['CEO activity report','Just now · Generated in demo','A new sample report shell has been created. Live reports require real task and platform data.']);reportRows('allReports');reportRows('reportPreview');}
+function renderIntegrations(){let items=[['Claude / Anthropic','Agent reasoning, planning and review','Not connected'],['ElevenLabs','Consistent voice-over generation','Not connected'],['Canva','Editable templates and design assets','Connection required'],['Shopify','Digital product listings and storefront','Connection required'],['Video generation','Animation and rendered video output','Provider required']];$('integrations').innerHTML=items.map(x=>`<div class="reportrow"><div class="reporticon">◇</div><div><b>${x[0]}</b><small>${x[1]}</small></div><span class="pill warn">${x[2]}</span></div>`).join('')}
+renderEmployees();reportRows('reportPreview');reportRows('allReports');approvalRows('approvalPreview');approvalRows('allApprovals');renderIntegrations();
+// Installable mobile app support. Requires HTTPS hosting (for example, Cloudflare Pages).
+let installPrompt=null;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.style.display='inline-flex';});
+installBtn?.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if(!navigator.onLine){document.getElementById('connectionNotice').textContent='You are offline. Cached HQ screens may still open; cloud AI and live data need an internet connection.';}
+window.addEventListener('online',()=>{document.getElementById('connectionNotice').textContent='Back online. This is still the front-end prototype: AI employees and live integrations are not connected yet.';});
+window.addEventListener('offline',()=>{document.getElementById('connectionNotice').textContent='You are offline. Cached HQ screens may still open; cloud AI and live data need an internet connection.';});
+</script></body></html>
